@@ -6,7 +6,7 @@ import { ArrowUp, MessageCircle, X } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { personal } from "@/data/personal";
-import { maxHistory, maxQuestionLength, type ChatMessage } from "@/lib/chat";
+import { assistantName, maxHistory, maxQuestionLength, type ChatMessage } from "@/lib/chat";
 import { cn } from "@/lib/cn";
 
 const suggestions = [
@@ -110,7 +110,7 @@ export function ChatWidget() {
 
             <div ref={log} role="log" aria-label="Conversation" className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-5 text-[15px] leading-relaxed">
               <Bubble role="model">
-                Hi! I’m an AI assistant. Ask me about {personal.firstName}’s projects, experience or tools.
+                Hi! I’m {assistantName}. Ask me about {personal.firstName}’s projects, experience or tools.
               </Bubble>
               {messages.length === 0 && !busy && (
                 <div className="flex flex-col items-start gap-2 pt-1">
@@ -171,7 +171,7 @@ export function ChatWidget() {
                 </button>
               </div>
               <p className="px-2 pt-2.5 text-xs leading-normal text-muted">
-                Answered by Google Gemini, and can be wrong. Google may review and use messages, so don’t share personal details.
+                {assistantName} is an AI powered by Google Gemini, and can be wrong. Google may review and use messages, so don’t share personal details.
               </p>
             </form>
           </motion.section>
