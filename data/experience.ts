@@ -45,7 +45,11 @@ export const experience: ExperienceEntry[] = [
         description:
           "I produce videos about school events, activities and stories, from filming to editing and visual storytelling.",
       },
-      { title: "Auditor", period: "Jan 2025 – Present" },
+      {
+        title: "Auditor",
+        period: "Jan 2025 – Present",
+        description: "I manage the organization’s Google Sheets, ledger and financial statements.",
+      },
       {
         title: "Layout Artist",
         period: "Sep 2023 – Aug 2026",
@@ -53,7 +57,7 @@ export const experience: ExperienceEntry[] = [
           "I designed publication materials, artworks and yearbook pages with engaging, well-organized layouts.",
       },
     ],
-    skills: ["Filming", "Video editing", "Layout design", "Microsoft Excel"],
+    skills: ["Filming", "Video editing", "Layout design", "Microsoft Excel", "Google Sheets"],
     logo: "/images/logos/the-new-blazer.jpg",
   },
   {
