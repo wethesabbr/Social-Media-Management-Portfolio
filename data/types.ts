@@ -88,6 +88,14 @@ export interface Client {
   url?: string;
 }
 
+export interface Feed {
+  name: string;
+  logo?: string;
+  handle: string;
+  url: string;
+  posts: { src: string; alt: string }[];
+}
+
 export interface Service {
   title: string;
   description: string;

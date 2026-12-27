@@ -22,6 +22,7 @@ Everything you would want to change is in `data/`:
 | `projects.ts` | Every project, its page, images and videos, and the previews floating in the hero. Videos are MP4 files in `public/videos` |
 | `experience.ts` | Work history, newest first |
 | `clients.ts` | Clients, with optional logos and links |
+| `feeds.ts` | The posts in the "Feed Samples" section |
 | `social.ts` | Social links. Empty links stay hidden |
 | `skills.ts` | Services and tools |
 
