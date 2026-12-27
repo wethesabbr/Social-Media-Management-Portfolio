@@ -133,6 +133,9 @@
   }
 }
 
+/* Room for the floating chat button, so it never covers "Back to top". */
+body:has([data-chat]) footer { padding-bottom: 6rem; }
+
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; }
 
 @media (prefers-reduced-motion: reduce) {

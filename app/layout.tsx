@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { ChatWidget } from "@/components/ChatWidget";
 import { Footer } from "@/components/Footer";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -62,6 +63,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Navbar />
           <main id="content">{children}</main>
           <Footer />
+          {/* Hidden until the Gemini key is set, so visitors never meet a chat that cannot answer. */}
+          {process.env.GEMINI_API_KEY?.trim() && <ChatWidget />}
         </MotionProvider>
       </body>
     </html>
