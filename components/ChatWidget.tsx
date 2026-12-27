@@ -15,6 +15,24 @@ const suggestions = [
   "Show me the AI visuals.",
 ];
 
+/** The conversation lasts until the browser tab is closed, so a refresh doesn't erase it. */
+const storageKey = "chat";
+function loadConversation(): ChatMessage[] {
+  try {
+    const saved: unknown = JSON.parse(sessionStorage.getItem(storageKey) ?? "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+function saveConversation(messages: ChatMessage[]) {
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify(messages));
+  } catch {
+    // Storage can be blocked. The chat still works, but a refresh starts it over.
+  }
+}
+
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -56,7 +74,9 @@ export function ChatWidget() {
       });
       const data = (await response.json()) as { text?: string; error?: string };
       if (data.text) {
-        setMessages([...next, { role: "model", text: data.text }]);
+        const answered: ChatMessage[] = [...next, { role: "model", text: data.text }];
+        setMessages(answered);
+        saveConversation(answered);
         return;
       }
       fail(data.error);
@@ -110,7 +130,7 @@ export function ChatWidget() {
 
             <div ref={log} role="log" aria-label="Conversation" className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-5 text-[15px] leading-relaxed">
               <Bubble role="model">
-                Hi! I’m {assistantName}. Ask me about {personal.firstName}’s projects, experience or tools.
+                Hi, I’m {assistantName}! 👋 I know {personal.firstName}’s work inside out. What are you curious about?
               </Bubble>
               {messages.length === 0 && !busy && (
                 <div className="flex flex-col items-start gap-2 pt-1">
@@ -181,7 +201,10 @@ export function ChatWidget() {
       <button
         ref={launcher}
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          if (messages.length === 0) setMessages(loadConversation());
+          setOpen(true);
+        }}
         aria-expanded={open}
         aria-controls={open ? "chat-panel" : undefined}
         aria-label={`Ask about ${personal.firstName}’s work`}
