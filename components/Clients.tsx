@@ -28,13 +28,13 @@ export function Clients() {
 }
 
 const markStyle =
-  "flex h-12 items-center gap-3 whitespace-nowrap font-serif text-[1.7rem] tracking-tight text-muted transition-colors duration-500 hover:text-fg [&:hover_img]:grayscale-0";
+  "flex h-12 items-center gap-3 whitespace-nowrap font-serif text-[1.7rem] tracking-tight text-muted transition-colors duration-500 hover:text-fg";
 
 function ClientMark({ client, isCopy }: { client: Client; isCopy: boolean }) {
   const mark = (
     <>
       {client.logo && (
-        <Image src={client.logo} alt="" width={44} height={44} className="size-11 rounded-full object-cover grayscale transition duration-500" />
+        <Image src={client.logo} alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
       )}
       {client.name}
     </>

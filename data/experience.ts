@@ -17,6 +17,7 @@ export const experience: ExperienceEntry[] = [
       "Help increase online visibility through structured, audience-focused posting.",
     ],
     skills: ["Content scheduling", "Caption writing", "Brand consistency"],
+    logo: "/images/logos/luxora-creatives.jpg",
   },
   {
     company: "Paz Studio",
