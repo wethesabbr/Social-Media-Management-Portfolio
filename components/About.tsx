@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { UserRound } from "lucide-react";
 import { Portrait } from "./Portrait";
 import { Button } from "./ui/Button";
@@ -35,11 +34,7 @@ export function About() {
         </div>
 
         <Reveal>
-          <Portrait
-            detail={
-              <Image src="/projects/paz/logo.jpg" alt="" width={120} height={120} className="size-20 rounded-[10px] shadow-[0_16px_36px_-14px_rgba(0,0,0,0.4)] md:size-28" />
-            }
-          />
+          <Portrait />
         </Reveal>
       </div>
 

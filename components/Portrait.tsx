@@ -2,16 +2,15 @@
 
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { Tilt } from "./ui/Tilt";
 import { personal } from "@/data/personal";
 
-/** The profile picture with its name label and an optional floating detail. */
-export function Portrait({ detail, priority }: { detail?: ReactNode; priority?: boolean }) {
+/** The profile picture with its name label. */
+export function Portrait({ priority }: { priority?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
-  const detailY = useTransform(scrollYProgress, [0, 1], [50, -50]);
 
   return (
     <div ref={ref} className="relative mx-auto w-full max-w-[27rem]">
@@ -33,11 +32,6 @@ export function Portrait({ detail, priority }: { detail?: ReactNode; priority?: 
           </figcaption>
         </figure>
       </Tilt>
-      {detail && (
-        <motion.div style={{ y: detailY, rotate: 8 }} className="absolute -left-4 top-[14%] md:-left-14">
-          {detail}
-        </motion.div>
-      )}
     </div>
   );
 }
