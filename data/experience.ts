@@ -1,24 +1,7 @@
 import type { ExperienceEntry } from "./types";
 
-/** Newest first. Add or remove entries freely; the timeline adapts. */
+/** Current work first, then newest. Add or remove entries freely; the timeline adapts. */
 export const experience: ExperienceEntry[] = [
-  {
-    company: "Luxora Creatives",
-    role: "Social Media Manager",
-    period: "2026 – Present",
-    location: "Zamboanga City",
-    description:
-      "Photography services business. I manage its social media so posts stay consistent and arrive on time across platforms.",
-    responsibilities: [
-      "Manage and schedule content, with consistent branding and timely delivery across platforms.",
-      "Write captions in the brand’s voice to improve engagement and clarity.",
-      "Organize and publish photography assets for promotional use.",
-      "Keep visuals and messaging consistent to strengthen the brand’s identity.",
-      "Help increase online visibility through structured, audience-focused posting.",
-    ],
-    skills: ["Content scheduling", "Caption writing", "Brand consistency"],
-    logo: "/images/logos/luxora-creatives.jpg",
-  },
   {
     company: "Paz Studio",
     role: "Social Media Manager & Content Creator",
@@ -34,6 +17,23 @@ export const experience: ExperienceEntry[] = [
     ],
     skills: ["TikTok", "Instagram", "Content writing", "AI visuals"],
     logo: "/projects/paz/logo.jpg",
+  },
+  {
+    company: "Luxora Creatives",
+    role: "Social Media Manager",
+    period: "2026",
+    location: "Zamboanga City",
+    description:
+      "Photography services business. I managed its social media so posts stayed consistent and arrived on time across platforms.",
+    responsibilities: [
+      "Managed and scheduled content, with consistent branding and timely delivery across platforms.",
+      "Wrote captions in the brand’s voice to improve engagement and clarity.",
+      "Organized and published photography assets for promotional use.",
+      "Kept visuals and messaging consistent to strengthen the brand’s identity.",
+      "Helped increase online visibility through structured, audience-focused posting.",
+    ],
+    skills: ["Content scheduling", "Caption writing", "Brand consistency"],
+    logo: "/images/logos/luxora-creatives.jpg",
   },
   {
     company: "Retail Fashion Business",

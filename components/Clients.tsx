@@ -34,7 +34,7 @@ function ClientMark({ client, isCopy }: { client: Client; isCopy: boolean }) {
   const mark = (
     <>
       {client.logo && (
-        <Image src={client.logo} alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
+        <Image src={client.logo} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-1 ring-line" />
       )}
       {client.name}
     </>
