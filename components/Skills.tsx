@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { Reveal, TextReveal } from "./ui/Reveal";
-import { services, toolGroups } from "@/data/skills";
+import { services, toolGroups, toolLogos } from "@/data/skills";
 
 export function Skills() {
   return (
@@ -30,14 +31,21 @@ export function ToolList({ className = "" }: { className?: string }) {
       {toolGroups.map((group, index) => (
         <Reveal key={group.title} delay={(index % 3) * 0.06}>
           <dt className="eyebrow">{group.title}</dt>
-          <dd className="mt-3">
-            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-[17px]">
+          <dd className="mt-4">
+            <ul className="flex flex-wrap items-center gap-3">
               {group.tools.map((tool) => (
-                <li
-                  key={tool}
-                  className="bg-[linear-gradient(var(--mark),var(--mark))] bg-[length:0%_0.42em] bg-[position:0_90%] bg-no-repeat transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_0.42em]"
-                >
-                  {tool}
+                <li key={tool} title={tool}>
+                  {toolLogos[tool] ? (
+                    <Image
+                      src={toolLogos[tool]}
+                      alt={tool}
+                      width={56}
+                      height={56}
+                      className="size-14 rounded-full ring-1 ring-line transition-transform duration-500 ease-out-expo hover:-translate-y-1"
+                    />
+                  ) : (
+                    tool
+                  )}
                 </li>
               ))}
             </ul>
