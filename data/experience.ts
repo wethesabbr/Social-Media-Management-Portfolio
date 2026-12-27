@@ -65,7 +65,8 @@ export const experience: ExperienceEntry[] = [
     role: "Administrative Intern",
     period: "Aug 2026 – Dec 2026",
     location: "Zamboanga Peninsula",
-    skills: ["Office administration", "Organization skills"],
+    description: "I handled administrative tasks, data encoding and customer service.",
+    skills: ["Office administration", "Organization skills", "Data encoding", "Customer service"],
     logo: "/images/logos/department-of-migrant-workers.png",
   },
   {
