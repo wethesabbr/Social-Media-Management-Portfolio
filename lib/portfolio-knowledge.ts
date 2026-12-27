@@ -24,8 +24,8 @@ function describePortfolio() {
     services,
     tools: toolGroups,
     clients: clients.map((client) => client.name),
-    experience: experience.map(({ company, role, period, location, description, responsibilities, skills }) => ({
-      company, role, period, location, description, responsibilities, skills,
+    experience: experience.map(({ company, role, roles, period, location, description, responsibilities, skills }) => ({
+      company, role, roles, period, location, description, responsibilities, skills,
     })),
     projects: projects.map(({ slug, title, category, year, description, role, tools, overview, background, process, challenges, results }) => ({
       page: `/projects/${slug}`, title, category, year, description, role, tools, overview, background, process, challenges, results,

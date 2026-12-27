@@ -35,6 +35,36 @@ export const experience: ExperienceEntry[] = [
     logo: "/images/logos/dairhee.png",
   },
   {
+    company: "The New Blazer",
+    period: "Sep 2023 – Present",
+    description: "School publication of Western Mindanao State University.",
+    roles: [
+      {
+        title: "Videographer",
+        period: "Aug 2026 – Present",
+        description:
+          "I produce videos about school events, activities and stories, from filming to editing and visual storytelling.",
+      },
+      { title: "Auditor", period: "Jan 2025 – Present" },
+      {
+        title: "Layout Artist",
+        period: "Sep 2023 – Aug 2026",
+        description:
+          "I designed publication materials, artworks and yearbook pages with engaging, well-organized layouts.",
+      },
+    ],
+    skills: ["Filming", "Video editing", "Layout design", "Microsoft Excel"],
+    logo: "/images/logos/the-new-blazer.jpg",
+  },
+  {
+    company: "Department of Migrant Workers",
+    role: "Administrative Intern",
+    period: "Aug 2026 – Dec 2026",
+    location: "Zamboanga Peninsula",
+    skills: ["Office administration", "Organization skills"],
+    logo: "/images/logos/department-of-migrant-workers.png",
+  },
+  {
     company: "Luxora Creatives",
     role: "Social Media Manager",
     period: "2026",

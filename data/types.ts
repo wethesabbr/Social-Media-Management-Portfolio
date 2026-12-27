@@ -32,11 +32,15 @@ export interface Personal {
 
 export interface ExperienceEntry {
   company: string;
-  role: string;
+  /** Leave out when "roles" lists more than one position. */
+  role?: string;
   period: string;
   location?: string;
-  description: string;
-  responsibilities: string[];
+  description?: string;
+  /** The list behind "What I did". Leave out to hide the button. */
+  responsibilities?: string[];
+  /** Several positions at the same company, newest first. */
+  roles?: { title: string; period: string; description?: string }[];
   skills: string[];
   /** Path to a logo in /public, for example "/images/logos/acme.svg". */
   logo?: string;
