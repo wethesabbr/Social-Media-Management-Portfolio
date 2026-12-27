@@ -3,6 +3,8 @@ export interface SiteImage {
   alt: string;
   width: number;
   height: number;
+  /** Path to an MP4 in /public. In a project gallery, the image then becomes the video's poster. */
+  video?: string;
 }
 
 export interface Personal {

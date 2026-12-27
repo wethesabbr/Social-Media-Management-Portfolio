@@ -8,6 +8,9 @@ const image = (path: string, alt: string, width: number, height: number): SiteIm
   height,
 });
 
+/** Adds a video from /public/videos to an image. Use it in a gallery, where the image becomes the poster. */
+const withVideo = (poster: SiteImage, file: string): SiteImage => ({ ...poster, video: `/videos/${file}` });
+
 const paz = {
   logo: image("paz/logo.jpg", "Paz Studio logo, white script on olive green", 480, 480),
   profile: image("paz/instagram-profile.jpg", "Paz Studio Instagram profile showing 290 followers", 525, 987),
@@ -68,6 +71,8 @@ const realistic = {
 };
 const youtube = image("youtube/frame.jpg", "Frame from the video: a sad cartoon character on pink", 1280, 720);
 const seminar = image("org-videos/seminar.jpg", "Banner for the seminar Mastering the Art of Yearbook Creation", 1280, 720);
+const vinta = image("org-videos/vinta.jpg", "Title frame of the organization promotional video VINTA", 1280, 720);
+const yearbookPromo = image("org-videos/yearbook-promo.jpg", "Yearbook promotion video: a student with headphones holding a yearbook", 1280, 720);
 
 /** Order here is the order on the site. */
 export const projects: Project[] = [
@@ -157,7 +162,7 @@ export const projects: Project[] = [
         solution: "Image-to-video simulated cinematic product shots, then the edit gave them the pace of an ad.",
       },
     ],
-    gallery: [lipstick],
+    gallery: [withVideo(lipstick, "solis-lipstick.mp4")],
   },
   {
     slug: "track-showcase",
@@ -294,7 +299,7 @@ export const projects: Project[] = [
         solution: "Natural movement, soft light and an everyday setting keep the scene believable.",
       },
     ],
-    gallery: [walk],
+    gallery: [withVideo(walk, "fashion-walk.mp4")],
   },
   {
     slug: "product-reels",
@@ -318,7 +323,13 @@ export const projects: Project[] = [
         solution: "The same light, props and framing tie the reels together.",
       },
     ],
-    gallery: [reels.dress, reels.skirt, reels.blue, reels.shirt, reels.shoes],
+    gallery: [
+      withVideo(reels.dress, "halter-dress.mp4"),
+      withVideo(reels.skirt, "black-skirt.mp4"),
+      withVideo(reels.blue, "blue-top.mp4"),
+      withVideo(reels.shirt, "shirt.mp4"),
+      withVideo(reels.shoes, "mary-janes.mp4"),
+    ],
   },
   {
     slug: "brand-models",
@@ -368,7 +379,7 @@ export const projects: Project[] = [
         solution: "The hooks and pacing were planned in the script, before any visuals were made.",
       },
     ],
-    gallery: [youtube],
+    gallery: [withVideo(youtube, "youtube.mp4")],
   },
   {
     slug: "realistic-model",
@@ -419,7 +430,7 @@ export const projects: Project[] = [
         solution: "Careful transitions and sequence flow kept the luxurious atmosphere of the original.",
       },
     ],
-    gallery: [presello],
+    gallery: [withVideo(presello, "presello.mp4")],
   },
   {
     slug: "organization-videos",
@@ -435,7 +446,7 @@ export const projects: Project[] = [
     background: "The seminar, Project Blazer: Mastering the Art of Yearbook Creation, was one of the events covered.",
     process: ["Produced all three videos with Canva and CapCut."],
     challenges: [],
-    gallery: [seminar],
+    gallery: [withVideo(vinta, "org-promo.mp4"), withVideo(seminar, "seminar.mp4"), withVideo(yearbookPromo, "yearbook-promo.mp4")],
   },
 ];
 

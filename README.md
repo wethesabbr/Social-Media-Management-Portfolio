@@ -19,7 +19,7 @@ Everything you would want to change is in `data/`:
 | File | What it holds |
 | --- | --- |
 | `personal.ts` | Name, title, headline, biography, location, email, education, process |
-| `projects.ts` | Every project, its page and images, and the previews floating in the hero |
+| `projects.ts` | Every project, its page, images and videos, and the previews floating in the hero. Videos are MP4 files in `public/videos` |
 | `experience.ts` | Work history, newest first |
 | `clients.ts` | Clients, with optional logos and links |
 | `social.ts` | Social links. Empty links stay hidden |

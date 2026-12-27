@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import type { ReactNode } from "react";
 import { ProjectCoverArt } from "@/components/ProjectCoverArt";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import { Button } from "@/components/ui/Button";
 import { Reveal, TextReveal } from "@/components/ui/Reveal";
 import { personal } from "@/data/personal";
@@ -43,6 +44,49 @@ export default async function ProjectPage({ params }: Props) {
     ["Tools", project.tools.join(", ") || "To be added"],
   ];
 
+  const hasVideo = project.gallery.some((item) => item.video);
+  const allReels = project.gallery.every((item) => item.video && item.height > item.width);
+
+  const gallery = (
+    <section id="gallery" aria-label={hasVideo ? "Videos" : "Gallery"} className="scroll-mt-20 py-16 md:py-24">
+      <div className={cn("gap-6", project.gallery.length === 1 ? "mx-auto max-w-[52rem]" : allReels ? "columns-2 lg:columns-3" : "columns-1 sm:columns-2")}>
+        {project.gallery.map((image) => {
+          const single = project.gallery.length === 1;
+          const portrait = image.height > image.width;
+          return (
+            <Reveal key={image.src} className={cn("mb-6 break-inside-avoid", single && portrait && "mx-auto max-w-[27rem]")}>
+              <div className={cn("overflow-hidden rounded-[12px] border border-line bg-[#f4f4f4]", image.src.endsWith(".png") && "grid place-items-center py-14")}>
+                {image.video ? (
+                  <VideoPlayer image={image} src={image.video} />
+                ) : (
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    sizes={single ? "(min-width: 768px) 52rem, 92vw" : "(min-width: 640px) 36rem, 92vw"}
+                    className={image.src.endsWith(".png") ? "h-auto w-2/5" : "h-auto w-full"}
+                  />
+                )}
+              </div>
+            </Reveal>
+          );
+        })}
+      </div>
+      <div className="mt-10 flex justify-center">
+        {project.liveUrl ? (
+          <Button href={project.liveUrl} size="lg">
+            {project.liveLabel ?? "Visit the live project"}
+          </Button>
+        ) : (
+          <Button href={ask} size="lg">
+            Ask about this project
+          </Button>
+        )}
+      </div>
+    </section>
+  );
+
   return (
     <article className="pt-28 md:pt-36">
       <header className="shell">
@@ -61,6 +105,12 @@ export default async function ProjectPage({ params }: Props) {
       <Reveal className="mt-12 px-3 md:mt-16 md:px-5">
         <div className="group relative h-[clamp(22rem,58vw,46rem)] overflow-hidden rounded-[14px]">
           <ProjectCoverArt cover={project.cover} sizes="100vw" priority />
+          {hasVideo && (
+            <a href="#gallery" className="absolute bottom-4 left-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-black shadow-lg transition-transform duration-300 ease-out-expo hover:scale-[1.03] md:bottom-6 md:left-6">
+              <Play size={14} strokeWidth={1.75} fill="currentColor" aria-hidden />
+              {project.gallery.length > 1 ? "Watch the videos" : "Watch the video"}
+            </a>
+          )}
         </div>
       </Reveal>
 
@@ -73,6 +123,8 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           ))}
         </dl>
+
+        {hasVideo && gallery}
 
         <Section title="Overview">
           <p className="font-serif text-[clamp(1.6rem,2.8vw,2.25rem)] leading-[1.25] tracking-tight">{project.overview}</p>
@@ -120,39 +172,7 @@ export default async function ProjectPage({ params }: Props) {
           </Section>
         )}
 
-        <section aria-label="Gallery" className="py-16 md:py-24">
-          <div className={cn("gap-6", project.gallery.length === 1 ? "mx-auto max-w-[52rem]" : "columns-1 sm:columns-2")}>
-            {project.gallery.map((image) => {
-              const single = project.gallery.length === 1;
-              const portrait = image.height > image.width;
-              return (
-                <Reveal key={image.src} className={cn("mb-6 break-inside-avoid", single && portrait && "mx-auto max-w-[27rem]")}>
-                  <div className={cn("overflow-hidden rounded-[12px] border border-line bg-[#f4f4f4]", image.src.endsWith(".png") && "grid place-items-center py-14")}>
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={image.width}
-                      height={image.height}
-                      sizes={single ? "(min-width: 768px) 52rem, 92vw" : "(min-width: 640px) 36rem, 92vw"}
-                      className={image.src.endsWith(".png") ? "h-auto w-2/5" : "h-auto w-full"}
-                    />
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-          <div className="mt-10 flex justify-center">
-            {project.liveUrl ? (
-              <Button href={project.liveUrl} size="lg">
-                {project.liveLabel ?? "Visit the live project"}
-              </Button>
-            ) : (
-              <Button href={ask} size="lg">
-                Ask about this project
-              </Button>
-            )}
-          </div>
-        </section>
+        {!hasVideo && gallery}
       </div>
 
       <Link href={`/projects/${next.slug}`} className="on-dark group mx-3 block overflow-hidden rounded-[14px] md:mx-5 dark:border dark:border-line">
