@@ -19,6 +19,22 @@ export const experience: ExperienceEntry[] = [
     logo: "/projects/paz/logo.jpg",
   },
   {
+    company: "Dairhee",
+    role: "Content Creator",
+    period: "2025 – Present",
+    description:
+      "TikTok account for budget-friendly home decor, apartment and gift ideas. It grew past 22K followers in 2026.",
+    responsibilities: [
+      "Create photo carousel posts about budget-friendly home decor, furniture, apartment essentials and gift ideas.",
+      "Write short cover hooks, such as “steal my low budget home deco finds”, that say what the post offers at a glance.",
+      "Keep covers recognizable with large text over soft fabric and cozy room photos.",
+      "Plan posts around seasons and sales, such as Christmas gifts, the new year and 9.9.",
+      "Gained 13.7K net followers and 20.2M post views from December 2025 to December 2026. The top posts reached 2.7M and 1.8M views.",
+    ],
+    skills: ["TikTok", "Content creation", "Photo carousels", "Copywriting"],
+    logo: "/images/logos/dairhee.png",
+  },
+  {
     company: "Luxora Creatives",
     role: "Social Media Manager",
     period: "2026",
@@ -34,17 +50,5 @@ export const experience: ExperienceEntry[] = [
     ],
     skills: ["Content scheduling", "Caption writing", "Brand consistency"],
     logo: "/images/logos/luxora-creatives.jpg",
-  },
-  {
-    company: "Retail Fashion Business",
-    role: "Social Media Manager & Content Creator",
-    period: "2023 – 2026",
-    location: "Zamboanga City",
-    description: "E-commerce affiliate brand. I handled customer inquiries by chat and email.",
-    responsibilities: [
-      "Answered customer inquiries by chat and email with timely, accurate responses.",
-      "Resolved concerns promptly and kept accurate records of every interaction.",
-    ],
-    skills: ["Customer support", "E-commerce"],
   },
 ];
