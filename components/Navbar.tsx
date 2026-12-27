@@ -68,7 +68,7 @@ export function Navbar() {
               aria-label={`${personal.name}, home`}
               className="group inline-flex h-11 items-center gap-2.5 rounded-full"
             >
-              <span data-nav-avatar className="relative block size-9 overflow-hidden rounded-full bg-surface">
+              <span data-nav-avatar className="relative block size-9 overflow-hidden rounded-full bg-surface ring-1 ring-line">
                 <Image
                   src={personal.avatar}
                   alt=""

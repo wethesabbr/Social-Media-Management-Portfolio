@@ -23,6 +23,7 @@ export interface Personal {
   availability: string;
   specialties: string[];
   portrait: SiteImage;
+  /** Round logo in the navigation, the intro and the footer. The browser tab icon is app/icon.png. */
   avatar: string;
   education: { school: string; degree: string; year: string; location: string; coursework: string[] };
   certifications: { title: string; issuer?: string; year?: string }[];

@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="shell pb-8 pt-20">
       <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr]">
         <div>
-          <Image src={personal.avatar} alt="" width={56} height={56} className="size-14 rounded-[12px]" />
+          <Image src={personal.avatar} alt="" width={56} height={56} className="size-14 rounded-[12px] ring-1 ring-line" />
           <p className="mt-5 font-serif text-2xl tracking-tight">{personal.name}</p>
           <p className="mt-1 max-w-[18rem] text-sm leading-relaxed text-muted">{personal.title}</p>
         </div>

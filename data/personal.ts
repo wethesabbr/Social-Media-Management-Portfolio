@@ -24,7 +24,7 @@ export const personal: Personal = {
     width: 672,
     height: 896,
   },
-  avatar: "/profile/avatar.jpg",
+  avatar: "/profile/logo.png",
   education: {
     school: "Western Mindanao State University",
     degree: "Bachelor of Science in Economics",
