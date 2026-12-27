@@ -7,7 +7,7 @@ export function Clients() {
   return (
     <section id="clients" className="py-24 md:py-32">
       <div className="shell text-center">
-        <TextReveal className="text-[clamp(2.25rem,5vw,3.75rem)] leading-none">From Startups to Global Names.</TextReveal>
+        <TextReveal className="text-[clamp(2.25rem,5vw,3.75rem)] leading-none">Building Brands, Supporting Local Businesses.</TextReveal>
       </div>
       <div className="marquee mt-14 overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
         <div className="marquee-track flex w-max">
