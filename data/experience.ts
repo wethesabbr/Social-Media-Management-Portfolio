@@ -23,7 +23,7 @@ export const experience: ExperienceEntry[] = [
     role: "Content Creator",
     period: "2025 – Present",
     description:
-      "TikTok account for budget-friendly home decor, apartment and gift ideas. It grew past 22K followers in 2026.",
+      "TikTok account for budget-friendly home decor, apartment and gift ideas. In 2026 it grew from about 8K to 22K followers in around four months.",
     responsibilities: [
       "Create photo carousel posts about budget-friendly home decor, furniture, apartment essentials and gift ideas.",
       "Write short cover hooks, such as “steal my low budget home deco finds”, that say what the post offers at a glance.",
