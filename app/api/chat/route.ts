@@ -1,6 +1,6 @@
 import { personal } from "@/data/personal";
 import { maxHistory, maxQuestionLength, type ChatMessage } from "@/lib/chat";
-import { systemPrompt } from "@/lib/portfolio-knowledge";
+import { removeUnknownLinks, systemPrompt } from "@/lib/portfolio-knowledge";
 
 export const maxDuration = 30;
 
@@ -65,7 +65,7 @@ async function askGemini(model: string, key: string, messages: ChatMessage[]) {
   const parts = data.candidates?.[0]?.content?.parts ?? [];
   const text = parts.filter((part) => !part.thought).map((part) => part.text ?? "").join("").trim();
   if (!text) throw new Error("empty answer");
-  return text;
+  return removeUnknownLinks(text);
 }
 
 export async function POST(request: Request) {
