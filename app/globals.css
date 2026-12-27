@@ -1,18 +1,142 @@
-
 @import "tailwindcss";
 
-* {
-  box-sizing: border-box;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #777777;
+  --line: #eeeeee;
+  --surface: #f6f6f6;
+  --raised: #ffffff;
+  --mark: #ececec;
+  --button: #111111;
+  --button-text: #ffffff;
+  color-scheme: light;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
+[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --fg: #f5f5f5;
+  --muted: #9b9b9b;
+  --line: #242424;
+  --surface: #171717;
+  --raised: #2a2a2a;
+  --mark: #2c2c2c;
+  --button: #ffffff;
+  --button-text: #111111;
+  color-scheme: dark;
 }
 
-body {
-  background: #ffffff;
-  color: #171717;
+/* The black panels keep the same look in both themes. */
+.on-dark {
+  --bg: #111111;
+  --fg: #ffffff;
+  --muted: #a0a0a0;
+  --line: #2b2b2b;
+  --surface: #1d1d1d;
+  --raised: #2a2a2a;
+  --mark: #303030;
+  --button: #ffffff;
+  --button-text: #111111;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-mark: var(--mark);
+  --color-button: var(--button);
+  --color-button-text: var(--button-text);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  ::selection { background: #cfe0fa; color: #111111; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; border-radius: 4px; }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 77rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-title {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 1;
+}
+
+@utility eyebrow {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Emphasised phrases get a marker line that draws itself when it scrolls into view. */
+.marker {
+  font-weight: 500;
+  color: var(--fg);
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 92% / 0% 0.42em;
+  transition: background-size 0.9s var(--ease-out-expo);
+}
+.is-visible .marker { background-size: 100% 0.42em; }
+.is-visible .marker:nth-of-type(2) { transition-delay: 0.25s; }
+
+.dots {
+  background-image: radial-gradient(circle, #ffffff 0.8px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Loading screen. It hides itself even if scripts never run. */
+.intro { animation: intro-failsafe 0s linear 5s forwards; }
+[data-intro="seen"] .intro { display: none; }
+@keyframes intro-failsafe { to { visibility: hidden; } }
+
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Cover artwork pieces: each piece sets its rest and hover position with variables. */
+.piece {
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+  transition: transform 0.9s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .group:hover .piece, .group:focus-visible .piece {
+    transform: translate(var(--hx, var(--x, 0)), var(--hy, var(--y, 0))) rotate(var(--hr, var(--r, 0deg))) scale(1.04);
+  }
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .marquee-track { animation: none; }
 }

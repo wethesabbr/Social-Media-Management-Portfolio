@@ -1,9 +1,21 @@
-export default function Home() {
+import { About } from "@/components/About";
+import { Clients } from "@/components/Clients";
+import { Contact } from "@/components/Contact";
+import { Experience } from "@/components/Experience";
+import { Hero } from "@/components/Hero";
+import { ProjectGallery } from "@/components/ProjectGallery";
+import { Skills } from "@/components/Skills";
+
+export default function HomePage() {
   return (
-    <main>
-      <h1>Briege Chavez</h1>
-      <h2>A Social Media Manager & Content Creator</h2>
-      <p>Welcome to my portfolio.</p>
-    </main>
+    <>
+      <Hero />
+      <About />
+      <Experience />
+      <ProjectGallery />
+      <Skills />
+      <Clients />
+      <Contact />
+    </>
   );
 }
