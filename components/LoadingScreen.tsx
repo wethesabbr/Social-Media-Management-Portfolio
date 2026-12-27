@@ -20,7 +20,11 @@ export function LoadingScreen() {
         setGone(true);
         return;
       }
-      sessionStorage.setItem("intro", "1");
+      try {
+        sessionStorage.setItem("intro", "1");
+      } catch {
+        // Some browsers block storage. The intro then plays on every load.
+      }
       await animate("[data-badge]", { scale: [0, 1], opacity: [0, 1], rotate: [-14, 0] }, { type: "spring", bounce: 0.4, duration: 0.7 });
       if (cancelled) return;
 

@@ -19,12 +19,13 @@ export const metadata: Metadata = {
 const chapters = [
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
   { id: "process", label: "Process" },
   { id: "tools", label: "Tools" },
 ];
 
 export default function AboutPage() {
-  const { education, process } = personal;
+  const { certifications, education, process } = personal;
   return (
     <>
       <section className="shell grid items-center gap-14 pb-20 pt-32 md:grid-cols-[1.25fr_1fr] md:gap-20 md:pt-40">
@@ -68,6 +69,19 @@ export default function AboutPage() {
                 </Reveal>
               ))}
             </dl>
+          </Chapter>
+
+          <Chapter id="certifications" title="Certifications.">
+            <ul className="border-t border-line text-[15px]">
+              {certifications.map((item) => (
+                <li key={item.title} className="border-b border-line">
+                  <Reveal className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
+                    <span>{item.title}</span>
+                    <span className="text-muted">{[item.issuer, item.year].filter(Boolean).join(" · ")}</span>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
           </Chapter>
 
           <Chapter id="process" title="How I work.">

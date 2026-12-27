@@ -20,8 +20,8 @@ Everything you would want to change is in `data/`:
 | --- | --- |
 | `personal.ts` | Name, title, headline, biography, location, email, education, process |
 | `projects.ts` | Every project, its page and images, and the previews floating in the hero |
-| `experience.ts` | Work history. **Placeholders, replace these** |
-| `clients.ts` | Client logos. **Four placeholders, replace or delete them** |
+| `experience.ts` | Work history, newest first |
+| `clients.ts` | Clients, with optional logos and links |
 | `social.ts` | Social links. Empty links stay hidden |
 | `skills.ts` | Services and tools |
 

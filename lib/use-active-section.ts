@@ -14,7 +14,7 @@ export function useActiveSection(ids: readonly string[], enabled = true) {
         const hit = entries.find((entry) => entry.isIntersecting);
         if (hit) setActive(hit.target.id);
       },
-      { rootMargin: "-38% 0px -60% 0px" },
+      { root: document, rootMargin: "-38% 0px -60% 0px" },
     );
     key.split(",").forEach((id) => {
       const element = document.getElementById(id);

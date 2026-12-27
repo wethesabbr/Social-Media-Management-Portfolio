@@ -129,6 +129,8 @@ export const projects: Project[] = [
       },
     ],
     gallery: [yearbook.ads, yearbook.bridge, yearbook.voice, yearbook.volunteers, yearbook.personal, yearbook.heroes, yearbook.classAd, yearbook.school, yearbook.luck],
+    liveUrl: "https://www.tiktok.com/@thenewblazer.wmsu",
+    liveLabel: "The New Blazer on TikTok",
   },
   {
     slug: "solis-lipstick",

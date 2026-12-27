@@ -23,6 +23,7 @@ export interface Personal {
   portrait: SiteImage;
   avatar: string;
   education: { school: string; degree: string; year: string; location: string; coursework: string[] };
+  certifications: { title: string; issuer?: string; year?: string }[];
   process: { title: string; text: string }[];
 }
 
@@ -80,7 +81,8 @@ export interface SocialLink {
 export interface Client {
   name: string;
   logo?: string;
-  isPlaceholder?: boolean;
+  /** Profile or website. Leave out to show the name without a link. */
+  url?: string;
 }
 
 export interface Service {

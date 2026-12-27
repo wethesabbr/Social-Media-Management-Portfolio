@@ -40,6 +40,13 @@ export const personal: Personal = {
       "Macroeconomic Data Analysis",
     ],
   },
+  certifications: [
+    { title: "SQL (Basic & Intermediate)", issuer: "HackerRank", year: "2026" },
+    { title: "Introduction to Data Science", issuer: "DICT-ITU / Cisco", year: "2026" },
+    { title: "Data Analysis in Excel", issuer: "DataCamp", year: "2026" },
+    { title: "Data Science Essentials with Python", issuer: "Cisco Academy" },
+    { title: "SQL (MySQL)" },
+  ],
   process: [
     {
       title: "Research",

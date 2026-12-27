@@ -37,7 +37,7 @@ function Entry({ entry }: { entry: ExperienceEntry }) {
     <article className="grid grid-cols-[2.5rem_1fr] gap-x-5 pb-12 md:gap-x-7">
       <div className="relative grid size-10 place-items-center overflow-hidden rounded-full border border-line bg-bg text-muted">
         {entry.logo ? (
-          <Image src={entry.logo} alt="" fill sizes="40px" className="object-contain p-1.5" />
+          <Image src={entry.logo} alt="" fill sizes="40px" className="object-cover" />
         ) : (
           <Building2 size={16} strokeWidth={1.5} aria-hidden />
         )}
