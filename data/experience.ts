@@ -37,7 +37,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: "The New Blazer",
     period: "Sep 2023 – Present",
-    description: "School publication of Western Mindanao State University.",
+    description: "Yearbook publication of Western Mindanao State University.",
     roles: [
       {
         title: "Videographer",
