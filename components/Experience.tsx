@@ -11,8 +11,8 @@ export function Experience() {
         <div className="md:sticky md:top-28 md:self-start">
           <TextReveal className="section-title">Where I’ve Been.</TextReveal>
           <Reveal className="mt-6 -ml-3" delay={0.1}>
-            <Button href="/about#education" variant="text">
-              Education and process
+            <Button href="/about#leadership" variant="text">
+              Leadership and education
             </Button>
           </Reveal>
         </div>

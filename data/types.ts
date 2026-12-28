@@ -26,6 +26,8 @@ export interface Personal {
   /** Round logo in the navigation, the intro and the footer. The browser tab icon is app/icon.png. */
   avatar: string;
   education: { school: string; degree: string; year: string; location: string; coursework: string[] };
+  /** Leadership positions, kept apart from the jobs in experience.ts. */
+  leadership: { title: string; organization?: string; description: string }[];
   certifications: { title: string; issuer?: string; year?: string }[];
   process: { title: string; text: string }[];
 }

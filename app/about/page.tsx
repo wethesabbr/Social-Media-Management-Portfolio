@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 
 const chapters = [
   { id: "experience", label: "Experience" },
+  { id: "leadership", label: "Leadership" },
   { id: "education", label: "Education" },
   { id: "certifications", label: "Certifications" },
   { id: "process", label: "Process" },
@@ -25,7 +26,7 @@ const chapters = [
 ];
 
 export default function AboutPage() {
-  const { certifications, education, process } = personal;
+  const { certifications, education, leadership, process } = personal;
   return (
     <>
       <section className="shell grid items-center gap-14 pb-20 pt-32 md:grid-cols-[1.25fr_1fr] md:gap-20 md:pt-40">
@@ -53,6 +54,22 @@ export default function AboutPage() {
         <div className="space-y-28">
           <Chapter id="experience" title="Where I’ve been.">
             <Timeline />
+          </Chapter>
+
+          <Chapter id="leadership" title="Leadership.">
+            <ul className="border-t border-line">
+              {leadership.map((item) => (
+                <li key={item.title} className="border-b border-line">
+                  <Reveal className="grid gap-x-10 gap-y-2 py-6 sm:grid-cols-2">
+                    <div>
+                      <h3 className="text-[1.5rem] leading-tight">{item.title}</h3>
+                      {item.organization && <p className="mt-1 text-[13px] text-muted">{item.organization}</p>}
+                    </div>
+                    <p className="text-[15px] leading-relaxed text-muted">{item.description}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
           </Chapter>
 
           <Chapter id="education" title={`${education.school}.`}>

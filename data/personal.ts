@@ -40,6 +40,26 @@ export const personal: Personal = {
       "Macroeconomic Data Analysis",
     ],
   },
+  leadership: [
+    {
+      title: "Economics Councilor",
+      description: "Represented and supported the interests and initiatives of Economics students.",
+    },
+    {
+      title: "Creatives Committee Chair",
+      description: "Led creative initiatives and coordinated creative-related activities.",
+    },
+    {
+      title: "Creatives Head",
+      organization: "College of Liberal Arts",
+      description: "Oversaw creative projects and contributed to the college’s visual communications and organizational initiatives.",
+    },
+    {
+      title: "Former Public Relations Commissioner",
+      organization: "Junior Jaycees (JJC)",
+      description: "Took part in organizational communications and public relations initiatives.",
+    },
+  ],
   certifications: [
     { title: "SQL (Basic & Intermediate)", issuer: "HackerRank", year: "2026" },
     { title: "Introduction to Data Science", issuer: "DICT-ITU / Cisco", year: "2026" },
