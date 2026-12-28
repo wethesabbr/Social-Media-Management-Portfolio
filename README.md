@@ -20,6 +20,7 @@ Everything you would want to change is in `data/`:
 | --- | --- |
 | `personal.ts` | Name, title, headline, biography, location, email, education, process |
 | `projects.ts` | Every project, its page, images and videos, and the previews floating in the hero. Videos are MP4 files in `public/videos` |
+| `biography.ts` | Background the chat assistant uses for "Who is Briege?". Not shown on the site |
 | `experience.ts` | Work history, newest first |
 | `clients.ts` | Clients, with optional logos and links |
 | `feeds.ts` | The posts in the "Feed Samples" section |
