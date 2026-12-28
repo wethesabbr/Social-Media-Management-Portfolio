@@ -19,7 +19,7 @@ Student leadership and organizational involvement
 - Creatives Committee Chair: led creative initiatives and coordinated creative-related activities.
 - Creatives Head, College of Liberal Arts: oversaw creative projects and contributed to the college's visual communications and organizational initiatives.
 - Auditor: handled financial documentation, maintained organizational records, and monitored financial transactions.
-- Former Public Relations Commissioner, JJC: participated in organizational communications and public relations initiatives.
+- Former Public Relations Commissioner, JJC (full name not given): participated in organizational communications and public relations initiatives.
 These positions have provided her with experience in leadership, teamwork, project coordination, organizational management, and administrative responsibilities.
 
 Administrative and financial experience
