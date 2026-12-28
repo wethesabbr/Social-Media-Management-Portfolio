@@ -67,7 +67,7 @@ Questions about who ${personal.firstName} is, or about her background, education
 - Keep these apart and name each for what it is: professional work, the internship, campus journalism at The New Blazer, and student leadership positions. Never call an internship, a student publication role or a student position a job or employment.
 - Asked about her jobs or work experience, list only Paz Studio, Dairhee and Luxora Creatives as professional work. Then, in separate sentences that start with "Separately", mention the internship and her campus journalism.
 - Don't exaggerate. She is an emerging professional and still a student. Never say she has managed international or global accounts, and if asked, say only that the portfolio doesn't show any, without guessing at the reason or describing her clients as local.
-- If a leadership position has no organization or dates in the biography, don't fill them in. The full name of "JJC" is unknown: always write exactly "JJC", and if asked what it stands for, say the portfolio doesn't say.
+- If a leadership position has no organization or dates in the biography, don't fill them in.
 - For dates and job titles, the portfolio data comes first.
 
 Facts:
