@@ -3,15 +3,15 @@
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
-import { Reveal, TextReveal } from "./ui/Reveal";
+import { Reveal } from "./ui/Reveal";
 import { graphics } from "@/data/graphics";
 import { toolLogos } from "@/data/skills";
 
-/** Lines the first card up with the page heading while the row runs off the right edge. */
+/** Lines the first card up with the text above while the row runs off the right edge. */
 const inset = "max(clamp(1.25rem, 4vw, 3rem), calc((100% - 77rem) / 2 + 3rem))";
 
-/** One row of numbered cards that scrolls sideways. Each card opens its full image. */
-export function GraphicsCarousel() {
+/** The graphic samples in My Work: one row of numbered cards that scrolls sideways. Each card opens its full image. */
+export function GraphicsCarousel({ className }: { className?: string }) {
   const row = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
@@ -27,11 +27,9 @@ export function GraphicsCarousel() {
   ] as const;
 
   return (
-    <section aria-label="Graphics">
-      <div className="shell flex items-end justify-between gap-6">
-        <TextReveal as="h1" className="section-title">
-          Graphics.
-        </TextReveal>
+    <div role="group" aria-label="Graphic samples" className={className}>
+      <div className="shell flex items-center justify-between gap-6">
+        <h3 className="text-[1.75rem] leading-tight">Carousel graphics</h3>
         <div className="flex gap-2">
           {arrows.map(({ label, Icon, direction, disabled }) => (
             <button
@@ -48,7 +46,7 @@ export function GraphicsCarousel() {
         </div>
       </div>
 
-      <Reveal className="mt-10 bg-surface md:mt-14">
+      <Reveal className="mt-5 bg-surface">
         <ul
           ref={row}
           onScroll={({ currentTarget: { scrollLeft, scrollWidth, clientWidth } }) => {
@@ -73,7 +71,6 @@ export function GraphicsCarousel() {
                   alt={graphic.alt}
                   width={graphic.width}
                   height={graphic.height}
-                  priority={index < 2}
                   sizes="(min-width: 560px) 25rem, 72vw"
                   className="h-auto w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
                 />
@@ -102,6 +99,6 @@ export function GraphicsCarousel() {
           ))}
         </ul>
       </Reveal>
-    </section>
+    </div>
   );
 }

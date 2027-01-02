@@ -1,6 +1,6 @@
 import type { Graphic } from "./types";
 
-/** Cards on the Graphics page, in order. Put the images in /public/images/graphics. Tool names match toolLogos in skills.ts. */
+/** Graphic samples in My Work, in order. Put the images in /public/images/graphics. Tool names match toolLogos in skills.ts. */
 export const graphics: Graphic[] = [
   {
     src: "/images/graphics/not-lazy.webp",

@@ -102,7 +102,7 @@ export interface Feed {
   posts: { src: string; alt: string }[];
 }
 
-/** One card on the Graphics page, with the tools that made it. */
+/** One graphic sample in My Work, with the tools that made it. */
 export interface Graphic extends SiteImage {
   tools: string[];
 }
