@@ -102,6 +102,13 @@ export interface Feed {
   posts: { src: string; alt: string }[];
 }
 
+/** A set of graphics on the Graphics page, with the tools that made it. */
+export interface GraphicSet {
+  title: string;
+  tools: string[];
+  images: SiteImage[];
+}
+
 export interface Service {
   title: string;
   description: string;
