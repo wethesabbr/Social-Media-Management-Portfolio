@@ -102,6 +102,11 @@ export interface Feed {
   posts: { src: string; alt: string }[];
 }
 
+/** One card on the Graphics page, with the tools that made it. */
+export interface Graphic extends SiteImage {
+  tools: string[];
+}
+
 export interface Service {
   title: string;
   description: string;

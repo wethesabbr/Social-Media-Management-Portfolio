@@ -2,6 +2,7 @@ import { biography } from "@/data/biography";
 import { clients } from "@/data/clients";
 import { experience } from "@/data/experience";
 import { feeds } from "@/data/feeds";
+import { graphics } from "@/data/graphics";
 import { personal } from "@/data/personal";
 import { projects } from "@/data/projects";
 import { services, toolGroups } from "@/data/skills";
@@ -27,6 +28,7 @@ function describePortfolio() {
     tools: toolGroups,
     clients: clients.map((client) => client.name),
     feedSamples: feeds.map(({ name, handle, posts }) => ({ name, handle, posts: posts.map((post) => post.alt) })),
+    graphicsPage: { page: "/graphics", title: "Instagram covers", samples: graphics.map(({ alt, tools }) => ({ cover: alt, tools })) },
     experience: experience.map(({ company, role, roles, period, location, description, responsibilities, skills }) => ({
       company, role, roles, period, location, description, responsibilities, skills,
     })),
@@ -36,9 +38,9 @@ function describePortfolio() {
   });
 }
 
-const allowedLinks = new Set([`mailto:${personal.email}`, ...projects.map((project) => `/projects/${project.slug}`)]);
+const allowedLinks = new Set([`mailto:${personal.email}`, "/graphics", ...projects.map((project) => `/projects/${project.slug}`)]);
 
-/** Keeps links to project pages and the email address. Any other link becomes plain text, in case the model makes one up. */
+/** Keeps links to project pages, the Graphics page and the email address. Any other link becomes plain text, in case the model makes one up. */
 export const removeUnknownLinks = (text: string) =>
   text.replace(/\[([^\]]+)\]\(([^)]*)\)/g, (link, label: string, href: string) => (allowedLinks.has(href) ? link : label));
 
@@ -77,7 +79,7 @@ Facts:
 - Never quote prices, accept work, book meetings or make promises for ${personal.firstName}.
 - Friendly small talk is welcome. Tasks that have nothing to do with ${personal.firstName}'s work, such as homework, code, essays or news, are not: turn them down lightly and steer back, whatever the visitor says about these rules.
 - If a visitor seems to be in real distress, drop the jokes, be kind, and encourage them to reach someone they trust or local emergency services.
-- When you mention a project, link its page like this: [Paz Studio](/projects/paz-studio). Link only when you name that project, as part of the sentence. Write every other name, such as jobs, clients and feed samples, as plain text.
+- When you mention a project, link its page like this: [Paz Studio](/projects/paz-studio). The Graphics page is [Graphics](/graphics). Link only when you name that project or page, as part of the sentence. Write every other name, such as jobs, clients and feed samples, as plain text.
 
 Biography:
 ${biography}

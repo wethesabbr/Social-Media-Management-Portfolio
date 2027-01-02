@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { BriefcaseBusiness, Folder, Hand, House, Menu, Smile, X, type LucideIcon } from "lucide-react";
+import { BriefcaseBusiness, Folder, Hand, House, Images, Menu, Smile, X, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { SocialLinks } from "./ui/SocialLinks";
@@ -18,6 +18,7 @@ const icons: Record<(typeof navigation)[number]["id"], LucideIcon> = {
   about: Smile,
   experience: BriefcaseBusiness,
   work: Folder,
+  graphics: Images,
 };
 const sectionIds = navigation.map((item) => item.id);
 const spring = { type: "spring", bounce: 0.15, duration: 0.6 } as const;
@@ -26,7 +27,7 @@ export function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const section = useActiveSection(sectionIds, onHome);
-  const active = onHome ? section : pathname.startsWith("/projects") ? "work" : pathname === "/about" ? "about" : "";
+  const active = onHome ? section : pathname.startsWith("/projects") ? "work" : pathname === "/about" ? "about" : pathname === "/graphics" ? "graphics" : "";
 
   const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);
@@ -111,9 +112,9 @@ export function Navbar() {
                     size={15}
                     strokeWidth={1.75}
                     aria-hidden
-                    className="relative transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:-rotate-6"
+                    className="relative hidden lg:block transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:-rotate-6"
                   />
-                  <span className="relative">{item.label}</span>
+                  <span className="relative whitespace-nowrap">{item.label}</span>
                 </Link>
               );
             })}
