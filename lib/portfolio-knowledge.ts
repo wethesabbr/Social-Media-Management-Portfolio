@@ -28,7 +28,7 @@ function describePortfolio() {
     tools: toolGroups,
     clients: clients.map((client) => client.name),
     feedSamples: feeds.map(({ name, handle, posts }) => ({ name, handle, posts: posts.map((post) => post.alt) })),
-    graphicsPage: graphics.map(({ title, tools, images }) => ({ page: "/graphics", title, tools, samples: images.map((image) => image.alt) })),
+    graphicsPage: { page: "/graphics", title: "Instagram covers", samples: graphics.map(({ alt, tools }) => ({ cover: alt, tools })) },
     experience: experience.map(({ company, role, roles, period, location, description, responsibilities, skills }) => ({
       company, role, roles, period, location, description, responsibilities, skills,
     })),
