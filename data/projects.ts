@@ -69,6 +69,13 @@ const realistic = {
   portrait: image("realistic-model/portrait.jpg", "AI-generated portrait of a laughing woman with curly hair", 615, 1101),
   close: image("realistic-model/close-up.jpg", "Close-up of the same AI-generated portrait", 717, 960),
 };
+const carousels = {
+  lazy: image("carousels/not-lazy.webp", "You’re not lazy, you might just be emotionally exhausted: clothes piled on a chair", 1600, 2000),
+  reason: image("carousels/no-reason.webp", "You don’t need a reason to feel tired: an orange cat asleep on a blue cushion", 1600, 2000),
+  draining: image("carousels/draining.webp", "Things you don’t realize are draining your emotional energy: a jar leaking golden liquid", 1600, 2000),
+  carrying: image("carousels/carrying-too-much.webp", "Signs you’ve been carrying too much for too long: a shelf bending under books and bags", 1080, 1350),
+  overwhelmed: image("carousels/overwhelmed.webp", "Maybe you’re not losing motivation, maybe you’re overwhelmed: a paper boat facing a big wave", 1080, 1350),
+};
 const youtube = image("youtube/frame.jpg", "Frame from the video: a sad cartoon character on pink", 1280, 720);
 const seminar = image("org-videos/seminar.jpg", "Banner for the seminar Mastering the Art of Yearbook Creation", 1280, 720);
 const vinta = image("org-videos/vinta.jpg", "Title frame of the organization promotional video VINTA", 1280, 720);
@@ -163,6 +170,21 @@ export const projects: Project[] = [
       },
     ],
     gallery: [withVideo(lipstick, "solis-lipstick.mp4")],
+  },
+  {
+    slug: "carousels",
+    title: "Carousels",
+    category: "Graphics",
+    year: null,
+    description: "Instagram carousel covers that pair one short message with one simple illustration.",
+    role: "Graphic design",
+    tools: ["Canva", "Claude"],
+    cover: { layout: "spread", background: "#d9dde3", images: [carousels.reason, carousels.overwhelmed, carousels.lazy] },
+    overview:
+      "Five Instagram carousel covers about feeling tired, drained and overwhelmed. Each one pairs a short message with a simple illustration.",
+    challenges: [],
+    gallery: [carousels.lazy, carousels.reason, carousels.draining, carousels.carrying, carousels.overwhelmed],
+    carousel: true,
   },
   {
     slug: "track-showcase",

@@ -24,7 +24,6 @@ Everything you would want to change is in `data/`:
 | `experience.ts` | Work history, newest first |
 | `clients.ts` | Clients, with optional logos and links |
 | `feeds.ts` | The posts in the "Feed Samples" section |
-| `graphics.ts` | The samples on the Graphics page and the tools used for them |
 | `social.ts` | Social links. Empty links stay hidden |
 | `skills.ts` | Services and tools |
 

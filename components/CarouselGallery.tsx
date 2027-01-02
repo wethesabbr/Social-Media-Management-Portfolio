@@ -3,15 +3,15 @@
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
-import { Reveal, TextReveal } from "./ui/Reveal";
-import { graphics } from "@/data/graphics";
+import { Reveal } from "./ui/Reveal";
 import { toolLogos } from "@/data/skills";
+import type { SiteImage } from "@/data/types";
 
-/** Lines the first card up with the page heading while the row runs off the right edge. */
+/** Lines the first card up with the text above while the row runs off the right edge. */
 const inset = "max(clamp(1.25rem, 4vw, 3rem), calc((100% - 77rem) / 2 + 3rem))";
 
-/** One row of numbered cards that scrolls sideways. Each card opens its full image. */
-export function GraphicsCarousel() {
+/** A project gallery as one row of numbered cards that scrolls sideways. Each card opens its full image. */
+export function CarouselGallery({ title, images, tools }: { title: string; images: SiteImage[]; tools: string[] }) {
   const row = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
@@ -27,11 +27,9 @@ export function GraphicsCarousel() {
   ] as const;
 
   return (
-    <section aria-label="Graphics">
-      <div className="shell flex items-end justify-between gap-6">
-        <TextReveal as="h1" className="section-title">
-          Graphics.
-        </TextReveal>
+    <div role="group" aria-label={title}>
+      <div className="shell flex items-center justify-between gap-6">
+        <h2 className="text-[1.75rem] leading-tight">{title}</h2>
         <div className="flex gap-2">
           {arrows.map(({ label, Icon, direction, disabled }) => (
             <button
@@ -48,7 +46,7 @@ export function GraphicsCarousel() {
         </div>
       </div>
 
-      <Reveal className="mt-10 bg-surface md:mt-14">
+      <Reveal className="mt-5 bg-surface">
         <ul
           ref={row}
           onScroll={({ currentTarget: { scrollLeft, scrollWidth, clientWidth } }) => {
@@ -59,21 +57,20 @@ export function GraphicsCarousel() {
           style={{ paddingInline: inset, scrollPaddingInline: inset }}
           className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain py-3 [scrollbar-width:none] md:gap-4 md:py-4"
         >
-          {graphics.map((graphic, index) => (
-            <li key={graphic.src} className="w-[72vw] max-w-[25rem] shrink-0 snap-start">
+          {images.map((image, index) => (
+            <li key={image.src} className="w-[72vw] max-w-[25rem] shrink-0 snap-start">
               <a
-                href={graphic.src}
+                href={image.src}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Open graphic ${index + 1} in full size`}
                 className="group relative block overflow-hidden rounded-[18px] text-white focus-visible:-outline-offset-8 focus-visible:outline-white"
               >
                 <Image
-                  src={graphic.src}
-                  alt={graphic.alt}
-                  width={graphic.width}
-                  height={graphic.height}
-                  priority={index < 2}
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
                   sizes="(min-width: 560px) 25rem, 72vw"
                   className="h-auto w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
                 />
@@ -88,9 +85,9 @@ export function GraphicsCarousel() {
                 </span>
               </a>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 pb-2 pt-4 text-[15px]">
-                <p className="text-muted">{graphic.tools.length > 1 ? "Tools used:" : "Tool used:"}</p>
+                <p className="text-muted">{tools.length > 1 ? "Tools used:" : "Tool used:"}</p>
                 <ul className="flex flex-wrap gap-x-4 gap-y-2">
-                  {graphic.tools.map((tool) => (
+                  {tools.map((tool) => (
                     <li key={tool} className="flex items-center gap-2">
                       {toolLogos[tool] && <Image src={toolLogos[tool]} alt="" width={28} height={28} className="size-7 rounded-full ring-1 ring-line" />}
                       {tool}
@@ -102,6 +99,6 @@ export function GraphicsCarousel() {
           ))}
         </ul>
       </Reveal>
-    </section>
+    </div>
   );
 }
