@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import type { ReactNode } from "react";
+import { CarouselGallery } from "@/components/CarouselGallery";
 import { ProjectCoverArt } from "@/components/ProjectCoverArt";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { Button } from "@/components/ui/Button";
@@ -47,6 +48,20 @@ export default async function ProjectPage({ params }: Props) {
   const hasVideo = project.gallery.some((item) => item.video);
   const allReels = project.gallery.every((item) => item.video && item.height > item.width);
 
+  const action = (
+    <div className="mt-10 flex justify-center">
+      {project.liveUrl ? (
+        <Button href={project.liveUrl} size="lg">
+          {project.liveLabel ?? "Visit the live project"}
+        </Button>
+      ) : (
+        <Button href={ask} size="lg">
+          Ask about this project
+        </Button>
+      )}
+    </div>
+  );
+
   const gallery = (
     <section id="gallery" aria-label={hasVideo ? "Videos" : "Gallery"} className="scroll-mt-20 py-16 md:py-24">
       <div className={cn("gap-6", project.gallery.length === 1 ? "mx-auto max-w-[52rem]" : allReels ? "columns-2 lg:columns-3" : "columns-1 sm:columns-2")}>
@@ -73,17 +88,7 @@ export default async function ProjectPage({ params }: Props) {
           );
         })}
       </div>
-      <div className="mt-10 flex justify-center">
-        {project.liveUrl ? (
-          <Button href={project.liveUrl} size="lg">
-            {project.liveLabel ?? "Visit the live project"}
-          </Button>
-        ) : (
-          <Button href={ask} size="lg">
-            Ask about this project
-          </Button>
-        )}
-      </div>
+      {action}
     </section>
   );
 
@@ -125,7 +130,16 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
 
         {hasVideo && gallery}
+      </div>
 
+      {project.carousel && (
+        <section id="gallery" aria-label="Gallery" className="scroll-mt-20 pt-12 md:pt-16">
+          <CarouselGallery title="Instagram covers" images={project.gallery} tools={project.tools} />
+          {action}
+        </section>
+      )}
+
+      <div className={cn("shell", project.carousel && "pb-16 md:pb-24")}>
         <Section title="Overview">
           <p className="font-serif text-[clamp(1.6rem,2.8vw,2.25rem)] leading-[1.25] tracking-tight">{project.overview}</p>
           {project.results && (
@@ -140,20 +154,24 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </Section>
 
-        <Section title="Background">
-          <p className="max-w-[40rem] text-[17px] leading-[1.7] text-muted">{project.background}</p>
-        </Section>
+        {project.background && (
+          <Section title="Background">
+            <p className="max-w-[40rem] text-[17px] leading-[1.7] text-muted">{project.background}</p>
+          </Section>
+        )}
 
-        <Section title="Process">
-          <ol className="border-t border-line">
-            {project.process.map((step, index) => (
-              <li key={step} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-5 text-[17px] leading-relaxed">
-                <span className="font-serif text-xl text-muted">{index + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </Section>
+        {project.process && (
+          <Section title="Process">
+            <ol className="border-t border-line">
+              {project.process.map((step, index) => (
+                <li key={step} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-5 text-[17px] leading-relaxed">
+                  <span className="font-serif text-xl text-muted">{index + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </Section>
+        )}
 
         {project.challenges.length > 0 && (
           <Section title="Challenges and solutions">
@@ -172,7 +190,7 @@ export default async function ProjectPage({ params }: Props) {
           </Section>
         )}
 
-        {!hasVideo && gallery}
+        {!hasVideo && !project.carousel && gallery}
       </div>
 
       <Link href={`/projects/${next.slug}`} className="on-dark group mx-3 block overflow-hidden rounded-[14px] md:mx-5 dark:border dark:border-line">

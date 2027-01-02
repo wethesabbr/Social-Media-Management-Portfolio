@@ -2,21 +2,16 @@
 
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { useRef, useState } from "react";
-import { GraphicsCarousel } from "./GraphicsCarousel";
 import { LabFolder } from "./LabFolder";
 import { ProjectCard } from "./ProjectCard";
 import { Reveal, TextReveal } from "./ui/Reveal";
-import { graphics } from "@/data/graphics";
 import { projects } from "@/data/projects";
 import { projectCategories, type ProjectCategory } from "@/data/types";
 import { cn } from "@/lib/cn";
 
 type Filter = "All" | ProjectCategory;
 const filters: Filter[] = ["All", ...projectCategories];
-/** The graphic samples sit under "All" and "Graphics", next to the projects. */
-const samplesFor = (filter: Filter) => (filter === "All" || filter === "Graphics" ? graphics.length : 0);
-const countFor = (filter: Filter) =>
-  samplesFor(filter) + (filter === "All" ? projects.length : projects.filter((project) => project.category === filter).length);
+const countFor = (filter: Filter) => (filter === "All" ? projects.length : projects.filter((project) => project.category === filter).length);
 const folderImages = [projects[1], projects[0], projects[2]].map((project) => project.cover.images[0]);
 
 /** Where each card lies before it settles into the grid: x and y in pixels, then degrees. */
@@ -105,13 +100,9 @@ export function ProjectGallery() {
           </div>
         </div>
         <p className="sr-only" aria-live="polite">
-          {countFor(filter)} items shown
+          {shown.length} projects shown
         </p>
-      </div>
 
-      {filter === "Graphics" && <GraphicsCarousel className="mb-14 mt-8" />}
-
-      <div className="shell">
         <motion.ul layout className="relative mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-14">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((project, index) => (
@@ -132,8 +123,6 @@ export function ProjectGallery() {
           </AnimatePresence>
         </motion.ul>
       </div>
-
-      {filter === "All" && <GraphicsCarousel className="mt-16" />}
     </section>
   );
 }

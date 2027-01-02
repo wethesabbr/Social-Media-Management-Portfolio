@@ -71,11 +71,14 @@ export interface Project {
   tools: string[];
   cover: ProjectCover;
   overview: string;
-  background: string;
-  process: string[];
+  /** Leave "background" or "process" out to hide that section. */
+  background?: string;
+  process?: string[];
   challenges: { challenge: string; solution: string }[];
   results?: { value: string; label: string }[];
   gallery: SiteImage[];
+  /** Shows the gallery as one row of numbered cards that scrolls sideways, each with the tools used. */
+  carousel?: boolean;
   /** Leave out when there is no public link. The page then offers an email link instead. */
   liveUrl?: string;
   liveLabel?: string;
@@ -100,11 +103,6 @@ export interface Feed {
   handle: string;
   url: string;
   posts: { src: string; alt: string }[];
-}
-
-/** One graphic sample in My Work, with the tools that made it. */
-export interface Graphic extends SiteImage {
-  tools: string[];
 }
 
 export interface Service {
